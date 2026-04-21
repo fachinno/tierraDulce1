@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tierra Dulce Bar</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+
+<style>
+
+body {
+    font-family: 'Albert Sans', sans-serif;
+    }
+
+    .hero {
+    position: relative;
+    height: 90vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* HEADER FONDO CON IMAGEN */
+.custom-navbar {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url('assets/menu.jpg') center/cover no-repeat;
+    backdrop-filter: blur(8px);
+    padding: 10px 0;
+    transition: all 0.3s ease;
+}
+
+/* LOGO */
+.logo-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #F5A327;
+    margin-right: 10px;
+    transition: transform 0.3s ease;
+}
+
+/* EFECTO LOGO */
+.logo-img:hover {
+    transform: scale(1.1) rotate(3deg);
+}
+
+/* TEXTO MARCA */
+.brand-text {
+    color: #F5A327;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+/* LINKS */
+.nav-link {
+    color: white !important;
+    margin: 0 10px;
+    position: relative;
+}
+
+/* EFECTO HOVER PRO */
+.nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #F5A327;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* BOTÓN */
+.btn-warning {
+    background: #F5A327;
+    border: none;
+    font-weight: 600;
+}
+
+/* SCROLL EFECTO (opcional pro) */
+.scrolled {
+background: #3B3830 !important;
+}
+/* Fondo animado */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    background: url('./img/hero\ -\ tierraDulce.png') center/cover no-repeat;
+    animation: zoomHero 20s infinite alternate ease-in-out;
+    z-index: 1;
+}
+
+/* Capa oscura */
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 2;
+}
+
+/* Contenido encima */
+.hero .container {
+    position: relative;
+    z-index: 3;
+    color: white;
+}
+
+/* BOTÓN */
+/* .navbar-toggler { */
+/* border: 2px solid #F5A327; */
+/* padding: 6px 10px; */
+/* } */
+
+/* ICONO HAMBURGUESA */
+.custom-toggler-icon {
+width: 25px;
+height: 2px;
+background-color: #F5A327;
+display: block;
+position: relative;
+}
+
+.custom-toggler-icon::before,
+.custom-toggler-icon::after {
+content: "";
+width: 25px;
+height: 2px;
+background-color: #F5A327;
+position: absolute;
+left: 0;
+transition: 0.3s;
+}
+
+.custom-toggler-icon::before {
+top: -8px;
+}
+
+.custom-toggler-icon::after {
+top: 8px;
+}
+
+/* EFECTO HOVER */
+.navbar-toggler:hover .custom-toggler-icon,
+.navbar-toggler:hover .custom-toggler-icon::before,
+.navbar-toggler:hover .custom-toggler-icon::after {
+background-color: #fff;
+}
+
+@keyframes zoomHero {
+0% {
+    transform: scale(1) translateY(0px);
+}
+100% {
+    transform: scale(1.1) translateY(-20px);
+}
+}
+
+/* LOGO EN TITULOS */
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.logo-inline {
+    width: 100px;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+/* ANIMACIÓN SUTIL */
+.logo-inline:hover {
+    transform: scale(1.1);
+}
+
+/* LOGO BONO */
+.logo-bono {
+    width: 120px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0px 4px 10px rgba(0,0,0,0.3));
+    transition: transform 0.3s ease;
+}
+
+.logo-bono:hover {
+    transform: scale(1.05);
+}
+
+/* FONDO EVENTO */
+.eventos-madre {
+background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+            url('./img/reunion-familiar-dia-de-la-madre.jpg') center/cover no-repeat;
+padding: 80px 20px;
+}
+
+/* TARJETAS */
+.evento-card {
+background: rgba(255,255,255,0.9);
+border-radius: 15px;
+transition: transform 0.3s ease;
+}
+
+.evento-card:hover {
+transform: translateY(-10px);
+}
+
+/* IMAGEN EN TARJETAS */
+.evento-img {
+width: 100%;
+height: 220px;
+object-fit: cover;
+transition: transform 0.4s ease;
+}
+
+/* EFECTO HOVER PRO */
+.evento-card:hover .evento-img {
+transform: scale(1.05);
+}
+    .bono {
+    background-image: url('./img/fondo.jpg');
+    color: white;
+    padding: 50px;
+    text-align: center;
+    }
+
+    .evento-card::before {
+        position: absolute;
+        content: "🔥 ESPECIAL";
+        left: 10px;
+        top: 10px;
+        color: white;
+        background: #F5A327;
+        font-size: 12px;
+        padding: 5px 10px;
+        border-radius: 5px;
+}
+
+    footer {
+    background: #F5A327;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    }
+
+    .modal-content {
+    border-radius: 20px;
+}
+
+.whatsapp-float {
+position: fixed;
+width: 60px;
+height: 60px;
+bottom: 20px;
+right: 20px;
+background-color: #09eb63; 
+ color: white;  
+font-size: 28px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+text-decoration: none;
+box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+z-index: 999;
+transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+transform: scale(1.1);
+}
+
+</style>
+
+</head>
+<body>
+    
+<nav class="navbar navbar-expand-lg custom-navbar fixed-top">
+    <div class="container">
+
+    <!-- LOGO + NOMBRE -->
+    <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="./img/logo_tierra_dulce_bar-removebg-preview (1).png" class="logo-img">
+        <span class="brand-text">Tierra Dulce</span>
+    </a>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menuNav">
+<span class="custom-toggler-icon"></span>
+</button>
+    <!-- MENÚ -->
+    <div class="collapse navbar-collapse" id="menuNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#hero">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#menu">Menú</a></li>
+        <li class="nav-item"><a class="nav-link" href="#eventos">Eventos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bono">Bono</a></li>
+
+        <li class="nav-item ms-lg-3">
+            <a class="btn btn-warning" href="https://wa.me/573021090978" target="_blank">
+            Pedir ahora
+            </a>
+        </li>
+        </ul>
+    </div>
+
+    </div>
+</nav>
+
+<!-- 🍽 HERO -->
+<section class="hero" id="hero">
+    <div class="container">
+    <h1 class="display-4">El sabor de Colombia </h1>
+    <p>Menú del día delicioso y económico</p>
+
+    <!-- BOTÓN MODAL -->
+    <button class="btn btn-warning btn-lg mt-3" data-bs-toggle="modal" data-bs-target="#menuModal">
+        Ver menú completo
+    </button>
+    </div>
+</section>
+
+
+<!-- 🍴 FEATURED CARDS -->
+<section class="container py-5" id="menu">
+    <h2 class="section-title">Platos
+<img src="./img/logo_tierra_dulce_bar-removebg-preview (1).png" class="logo-inline">
+    Destacados
+</h2>
+    
+
+    <div class="row g-4">
+    <div class="col-md-3">
+        <div class="card shadow">
+        <img src="./img/bandeja paisa tierra.png" class="card-img-top">
+        <div class="card-body">
+            <h5>Bandeja Paisa</h5>
+            <p>$32.000</p>
+        </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow">
+        <img src="./img/lengua tierra.jpg" class="card-img-top">
+        <div class="card-body">
+            <h5>Lengua sudada</h5>
+            <p>$22.000</p>
+        </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow">
+        <img src="./img/sierra frita tierra.jpg" class="card-img-top">
+        <div class="card-body">
+            <h5>Sierra Frita</h5>
+            <p>Promocion Viernes</p>
+            <p>$38.000</p>
+        </div>
+        </div>
+    </div>
+
+    
+    <div class="col-md-3">
+        <div class="card shadow">
+        <img src="./img/posta tierra.jpg" class="card-img-top">
+        <div class="card-body">
+            <h5>Posta sudada</h5>
+            <p>$22.000</p>
+        </div>
+        </div>
+    </div>
+
+    
+    <div class="col-md-3">
+        <div class="card shadow">
+        <img src="./img/punta de anca.webp" class="card-img-top">
+        <div class="card-body">
+            <h5>Punta de Anca</h5>
+            <p>$45.000</p>
+        </div>
+        </div>
+    </div>
+
+    
+    <div class="col-md-3">
+        <div class="card shadow">
+        <img src="./img/tilapia frita tierra.webp" class="card-img-top">
+        <div class="card-body">
+            <h5>Tilapia Frita</h5>
+            <p>Promocion Viernes</p>
+            <p>$28.000</p>
+        </div>
+        </div>
+    </div>
+
+    
+    <div class="col-md-3">
+        <div class="card shadow">
+        <img src="./img/pernilsudado tierra.jpg" class="card-img-top">
+        <div class="card-body">
+            <h5>Pernil Sudado</h5>
+            <p>$22.000</p>
+        </div>
+        </div>
+    </div>
+
+    
+    <div class="col-md-3">
+        <div class="card shadow">
+        <img src="./img/Churrasco tierra.jpg" class="card-img-top">
+        <div class="card-body">
+            <h5>Churrasco</h5>
+            <p>$45.000</p>
+        </div>
+        </div>
+    </div>
+
+    
+    <div class="col-md-3">
+        <div class="card shadow">
+        <img src="./img/trucha ala plancha tierra.jpg" class="card-img-top">
+        <div class="card-body">
+            <h5>Trucha a la plancha</h5>
+            <p>promocion Viernes</p>
+            <p>$28.000</p>
+        </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-3">
+        <div class="card shadow">
+        <img src="./img/pechuga tierra.jpg" class="card-img-top">
+        <div class="card-body">
+            <h5>Menu con pechuga</h5>
+            <p>$20.000</p>
+        </div>
+        </div>
+    </div>
+    </div>
+</section>
+
+<!-- 🎉 EVENTOS -->
+<section class="eventos-madre" id="eventos">
+  <div class="container text-center text-white">
+
+    <h2 class="mb-3">💐 Celebra el Día de la Madre 💐</h2>
+    <p class="mb-5">
+    Sorprende a mamá con un menú especial lleno de sabor y amor ❤️
+    y haz que ese dia sea inolvidable para ella.❤️
+    </p>
+    <div class="row g-4">
+
+<!-- MENU 1 -->
+<div class="col-md-6">
+    <div class="card evento-card overflow-hidden">
+    
+    <img src="./img/cañon dia de madres.png" class="evento-img">
+
+    <div class="card-body">
+        <h4>Menú Especial #1</h4>
+        <p>Cañon brisbane + bebida + postre</p>
+
+        <button class="btn btn-warning"
+        data-bs-toggle="modal"
+        data-bs-target="#menuMadre1">
+        Ver menú
+        </button>
+    </div>
+    </div>
+</div>
+
+<!-- MENU 2 -->
+<div class="col-md-6">
+    <div class="card evento-card overflow-hidden">
+
+    <img src="./img/pechuga dia de madres.png" class="evento-img">
+
+    <div class="card-body">
+        <h4>Menú Especial #2</h4>
+        <p>Pechuga ala pimienta + bebida + postre</p>
+
+        <button class="btn btn-warning"
+        data-bs-toggle="modal"
+        data-bs-target="#menuMadre2">
+        Ver menú
+        </button>
+    </div>
+    </div>
+</div>
+
+</div>
+    
+</div>
+</section>
+
+<!-- 🎁 BONO -->
+<section class="bono" id="bono">
+    <img src="./img/logo_tierra_dulce_bar-removebg-preview (1).png" class="logo-bono">
+    <h2> Bono de 10 almuerzos el 11 es Gratis !</h2>
+    <p style="font-size: 48px;">$190.000</p>
+
+    <a href="https://wa.me/573021090978?text=Hola%20quiero%20mi%20bono" target="_blank" class="btn btn-dark">
+    Quiero mi bono
+    </a>
+</section>
+
+
+<!-- 📍 FOOTER -->
+<footer>
+    <p>📞 3021090978</p>
+    <p>📍 Calle 20 #59-26 Barrio Sta Fe</p>
+</footer>
+
+<!-- 🧾 MODAL MENÚ -->
+<div class="modal fade" id="menuModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+
+        <div class="modal-header">
+        <h5 class="modal-title">Menú Tierra Dulce</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body text-center">
+        <!-- IMAGEN REAL DEL MENÚ -->
+        <img src="./img/menufinish.jpg" class="img-fluid rounded">
+
+        <!-- BOTÓN WHATSAPP -->
+        <a href="https://wa.me/573021090978?text=Hola%20quiero%20pedir%20el%20menu" 
+            target="_blank" 
+            class="btn btn-success mt-4 w-100">
+            📲 Pedir menú por WhatsApp
+        </a>
+        </div>
+
+    </div>
+    </div>
+</div>
+
+<a href="https://wa.me/573021090978?text=Hola%20quiero%20hacer%20un%20pedido"
+    class="whatsapp-float" 
+    target="_blank">
+    <img src="./img/whatsapp-fill.svg" alt="WhatsApp">
+</a>
+
+<div class="modal fade" id="menuMadre1">
+<div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+    <div class="modal-header">
+        <h5>Menú Día de la Madre #1</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+
+    <div class="modal-body text-center">
+        <img src="./img/cañon dia de madres.png" class="img-fluid rounded mb-3">
+
+        <p>✔ Plato fuerte Cañon Brisbane</p>
+        <p>✔ Ensalada Cesar</p>
+        <p>✔ Arroz Paipa</p>
+        <p>✔ Papa Gratinada</p>
+        <p>✔ Must de Maracuya</p>
+
+        <a href="https://wa.me/573021090978?text=Hola%20quiero%20el%20menu%201%20del%20dia%20de%20la%20madre"
+        target="_blank"
+        class="btn btn-success w-100 mt-3">
+        📲 Pedir este menú
+        </a>
+    </div>
+
+    </div>
+</div>
+</div>
+
+<div class="modal fade" id="menuMadre2">
+<div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+    <div class="modal-header">
+        <h5>Menú Día de la Madre #2</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+
+    <div class="modal-body text-center">
+        <img src="./img/pechuga dia de madres.png" class="img-fluid rounded mb-3">
+
+        <p>✔ Plato fuerte Pechuga a la Pimienta</p>
+        <p>✔ Ensalada Primaveral</p>
+        <p>✔ Arroz con Maicitos y Tocineta</p>
+        <p>✔ Napoleon de Chocolate</p>
+
+        <a href="https://wa.me/573021090978?text=Hola%20quiero%20el%20menu%202%20del%20dia%20de%20la%20madre"
+        target="_blank"
+        class="btn btn-success w-100 mt-3">
+        📲 Pedir este menú
+        </a>
+    </div>
+
+    </div>
+</div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+</html>
